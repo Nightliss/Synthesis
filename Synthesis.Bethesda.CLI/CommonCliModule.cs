@@ -2,6 +2,7 @@
 using Autofac;
 using Noggog.Autofac;
 using Noggog.Autofac.Modules;
+using Noggog.Processes.DI;
 using Serilog;
 using Synthesis.Bethesda.CLI.Services;
 using Synthesis.Bethesda.CLI.Services.Common;
@@ -22,6 +23,7 @@ public class CommonCliModule : Autofac.Module
         builder.RegisterInstance(_fileSystem).As<IFileSystem>()
             .SingleInstance();
         builder.RegisterModule<NoggogModule>();
+        builder.RegisterType<LinuxSafeProcessFactory>().As<IProcessFactory>().SingleInstance();
         builder.RegisterInstance(Log.Logger).As<ILogger>();
         
         builder.RegisterAssemblyTypes(typeof(PipelineSettingsModifier).Assembly)
