@@ -35,7 +35,7 @@ public class RunnerRepoProjectPathRetriever : IRunnerRepoProjectPathRetriever
         
     public ProjectPaths? Get(FilePath solutionPath, FilePath projPath)
     {
-        var projName = _fileSystem.Path.GetFileName(projPath);
+        var projName = _fileSystem.Path.GetFileName(projPath.Path.Replace('\\', '/'));
         var availableProjs = AvailableProjectsRetriever.Get(solutionPath).ToArray();
         _logger.Information("Available projects: {Projects}", string.Join(", ", availableProjs));
         var str = availableProjs
