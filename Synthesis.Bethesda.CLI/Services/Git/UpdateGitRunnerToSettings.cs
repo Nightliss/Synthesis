@@ -23,11 +23,12 @@ public class UpdateGitRunnerToSettings
     public async Task Sync(CancellationToken cancel)
     {
         var versions = await _getNugetVersions.Get(cancel);
-        await _prepareRunnerRepository.Checkout(
+        var state = await _prepareRunnerRepository.Checkout(
             new CheckoutInput(
                 LibraryNugets: versions,
                 Proj: _githubPatcherSettings.SelectedProjectSubpath,
                 PatcherVersioning: GitPatcherVersioning.Factory(_githubPatcherSettings)),
             cancel);
+        if (state.IsHaltingError) throw new Exception(state.RunnableState.Reason);
     }
 }
