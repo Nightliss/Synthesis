@@ -11,6 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Mutagen.Bethesda" />
     <PackageReference Include="Mutagen.Bethesda.Autofac" />
     <PackageReference Include="Serilog" />
     <PackageReference Include="Autofac" />
